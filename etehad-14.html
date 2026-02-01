@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>آموزش اتحاد مربع دو جمله‌ای</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+body {
+    margin: 0;
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.card {
+    background: #ffffff;
+    width: 420px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+.hidden { display:none; }
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #3f51b5;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+.formula {
+    background: #f9fafc;
+    border-right: 5px solid #3f51b5;
+    padding: 12px;
+    font-size: 18px;
+    margin: 15px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="step1">
+<h3>مرحله ۱: توضیح</h3>
+<div class="formula">(a + b)² = a² + 2ab + b²</div>
+<button onclick="next()">رفتن به تمرین</button>
+</div>
+
+<div class="card hidden" id="step2">
+<h3>تمرین</h3>
+<div class="formula">(2 + 3)² = ؟</div>
+<input id="ans">
+<button onclick="check()">بررسی</button>
+<p id="res"></p>
+</div>
+
+<script>
+function next(){
+ step1.classList.add('hidden');
+ step2.classList.remove('hidden');
+}
+function check(){
+ if(ans.value == 25){
+   res.innerHTML='آفرین!';
+ } else {
+   res.innerHTML='دوباره تلاش کن';
+ }
+}
+</script>
+
+</body>
+</html>
